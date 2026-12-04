@@ -95,7 +95,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "Distorting Scale",
 		pp: 5,
 		priority: 0,
-		flags: { snatch: 1, sound: 1, dance: 1 },
+		flags: { snatch: 1 },
 		onTry(source) {
 			if (source.hp <= (source.maxhp * 25 / 100) || source.maxhp === 1) return false;
 		},

@@ -20936,7 +20936,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
     types: ["Normal"],
     gender: "N",
     baseStats: { hp: 85, atk: 80, def: 70, spa: 135, spd: 75, spe: 90 },
-    abilities: { 0: "Adaptability", 1: "Download", H: "Rightside Down" },
+    abilities: { 0: "Adaptability", 1: "Download", H: "Right Side Down" },
     heightm: 0.9,
     weightkg: 34,
     color: "Red",

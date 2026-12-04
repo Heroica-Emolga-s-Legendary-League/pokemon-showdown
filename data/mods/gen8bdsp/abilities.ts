@@ -43,6 +43,27 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		num: -1001,
 		rating: 4,
 	},
+	maliciousprank: {
+		name: "Malicious Prank",
+		shortDesc: "Adds Ghost Typing on Opponent(s) on switch-in",
+		onStart(pokemon) {
+			let activated = false;
+			for (const target of pokemon.adjacentFoes()) {
+				if (!activated) {
+					this.add('-ability', pokemon, 'Malicious Prank');
+					activated = true;
+				}
+				// Apply Trick-Or-Treat effect (adds Ghost typing)
+				if (!target.hasType('Ghost')) {
+					target.addType('Ghost');
+					this.add('-start', target, 'typeadd', 'Ghost', '[from] ability: Malicious Prank');
+				}
+			}
+		},
+		flags: {},
+		rating: 3.5,
+		num: -1159,
+	},
 	blizzardveil: {
 		name: 'Blizzard Veil',
 		onStart(_) {
@@ -1651,7 +1672,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			}
 		},
 		onSwitchIn(pokemon) {
-			if (pokemon.side.getSideCondition('stealthrock')) {
+			if (pokemon.side.removeSideCondition('stealthrock')) {
 				this.heal(pokemon.baseMaxhp / 8);
 				this.add('-heal', pokemon, pokemon.getHealth, '[from] ability: Bone Eater');
 				this.add('-sideend', pokemon.side, 'move: Stealth Rock', '[from] ability: Bone Eater');
